@@ -1,0 +1,60 @@
+@use '../../ui-kit/styles/colors.module.scss' as colors;
+@use '../../ui-kit/styles/constants.module.scss' as constants;
+@use '../../ui-kit/styles/mixins.module.scss' as mixins;
+
+.StashPage {
+    display: flex;
+    flex-direction: column;
+    gap: constants.$spacing-4;
+
+    &__sidebar-container {
+        display: flex;
+        flex-direction: column;
+        gap: constants.$spacing-4;
+        width: 100%;
+    }
+
+    &__mode-switcher {
+        display: flex;
+        gap: constants.$spacing-2;
+        padding-bottom: constants.$spacing-4;
+        border-bottom: 1px solid colors.$border-default;
+    }
+
+    &__league-container {
+        padding-bottom: constants.$spacing-4;
+        border-bottom: 1px solid colors.$border-default;
+    }
+
+    &__explorer-header {
+        background-color: colors.$background-surface;
+        border-radius: constants.$radius-lg;
+        padding: constants.$spacing-6;
+        border: 1px solid colors.$border-default;
+        display: flex;
+        flex-direction: column;
+        gap: constants.$spacing-4;
+    }
+
+    &__explorer-row {
+        @include mixins.flex-between;
+        flex-wrap: wrap;
+        gap: constants.$spacing-4;
+    }
+
+    &__search-input {
+        background-color: colors.$background-default;
+        color: colors.$content-primary;
+        border: 1px solid colors.$border-default;
+        border-radius: constants.$radius-md;
+        padding: constants.$spacing-2 constants.$spacing-3;
+        font-size: 0.875rem;
+        min-width: 250px;
+        transition: border-color 0.2s;
+        @include mixins.focus-state;
+
+        &:hover {
+            border-color: colors.$border-hover;
+        }
+    }
+}
