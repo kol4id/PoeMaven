@@ -1,0 +1,110 @@
+@use '../../ui-kit/styles/colors.module.scss' as colors;
+@use '../../ui-kit/styles/constants.module.scss' as constants;
+@use '../../ui-kit/styles/mixins.module.scss' as mixins;
+@use '../../ui-kit/styles/typography.module.scss' as typography;
+
+.StashTable {
+    background-color: colors.$background-surface;
+    border-radius: constants.$radius-lg;
+    border: 1px solid colors.$border-default;
+    overflow: hidden;
+
+    &--loading,
+    &--empty {
+        @include mixins.flex-center;
+        min-height: 200px;
+        padding: constants.$spacing-8;
+    }
+
+    &__header {
+        display: flex;
+        background-color: colors.$background-default;
+        border-bottom: 1px solid colors.$border-default;
+        padding: constants.$spacing-3 constants.$spacing-4;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__row {
+        display: flex;
+        padding: constants.$spacing-3 constants.$spacing-4;
+        border-bottom: 1px solid colors.$border-default;
+        transition: background-color constants.$transition-fast;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background-color: colors.$background-surface-hover;
+        }
+    }
+
+    &__cell {
+        display: flex;
+        align-items: center;
+
+        &--item {
+            flex: 2;
+            gap: constants.$spacing-3;
+        }
+
+        &--quantity {
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        &--price {
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        &--total {
+            flex: 1;
+            justify-content: flex-end;
+        }
+    }
+
+    &__icon {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .StashTable {
+        &__header {
+            display: none; // Hide header on mobile, switch to card layout
+        }
+
+        &__row {
+            flex-direction: column;
+            gap: constants.$spacing-2;
+            padding: constants.$spacing-4;
+        }
+
+        &__cell {
+            justify-content: space-between;
+            width: 100%;
+
+            &--item {
+                margin-bottom: constants.$spacing-2;
+            }
+
+            // Add pseudo-elements for labels on mobile
+            &:not(&--item)::before {
+                color: colors.$content-muted;
+                @include typography.label;
+            }
+
+            &--quantity::before { content: "Quantity"; }
+            &--price::before { content: "Price"; }
+            &--total::before { content: "Total"; }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+@use '../../ui-kit/styles/colors.module.scss' as colors;
+@use '../../ui-kit/styles/constants.module.scss' as constants;
+@use '../../ui-kit/styles/mixins.module.scss' as mixins;
+
+.StashSummary {
+    @include mixins.flex-between;
+    background-color: colors.$background-surface;
+    border-radius: constants.$radius-lg;
+    padding: constants.$spacing-6;
+    border: 1px solid colors.$border-default;
+    flex-wrap: wrap;
+    gap: constants.$spacing-4;
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        gap: constants.$spacing-2;
+    }
+
+    &__value-container {
+        display: flex;
+        align-items: baseline;
+        gap: constants.$spacing-2;
+    }
+
+    &__currency {
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    &__actions {
+        display: flex;
+        gap: constants.$spacing-3;
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 640px) {
+    .StashSummary {
+        flex-direction: column;
+        align-items: flex-start;
+
+        &__actions {
+            width: 100%;
+        }
+
+        &__action-btn {
+            flex: 1;
+        }
+    }
+}

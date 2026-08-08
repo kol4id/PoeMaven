@@ -1,0 +1,56 @@
+// Color Palette (derived from screenshot/dark mode theme)
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$gray-900: #111827;
+$gray-950: #030712; // deep dark background
+
+$blue-500: #3b82f6;
+$blue-600: #2563eb;
+$blue-400: #60a5fa;
+
+$red-500: #ef4444;
+
+$yellow-500: #eab308;
+$orange-500: #f97316;
+
+// Semantic Tokens
+$background-default: $gray-950;
+$background-surface: $gray-900;
+$background-surface-hover: $gray-800;
+$background-active: $gray-800;
+
+$content-primary: $gray-50;
+$content-secondary: $gray-400;
+$content-muted: $gray-500;
+$content-destructive: $red-500;
+$content-brand: $blue-400;
+$content-warning: $yellow-500;
+
+$border-default: $gray-800;
+$border-hover: $gray-700;
+$border-focus: $blue-500;
+$border-active: $gray-700;
+
+$button-primary-bg: $blue-600;
+$button-primary-bg-hover: $blue-500;
+$button-primary-text: $content-primary;
+
+$button-secondary-bg: $gray-800;
+$button-secondary-bg-hover: $gray-700;
+$button-secondary-text: $content-primary;
+
+// Special token exports
+:export {
+    backgroundDefault: $background-default;
+    backgroundSurface: $background-surface;
+    contentPrimary: $content-primary;
+    contentSecondary: $content-secondary;
+    borderDefault: $border-default;
+}

@@ -1,0 +1,56 @@
+@use '../../ui-kit/styles/colors.module.scss' as colors;
+@use '../../ui-kit/styles/constants.module.scss' as constants;
+@use '../../ui-kit/styles/mixins.module.scss' as mixins;
+
+.StashSidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &__header {
+        margin-bottom: constants.$spacing-4;
+        padding-bottom: constants.$spacing-4;
+        border-bottom: 1px solid colors.$border-default;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: constants.$spacing-2;
+        margin-bottom: constants.$spacing-4;
+        flex: 1;
+        overflow-y: auto;
+
+        // Custom scrollbar could go here
+    }
+
+    &__item {
+        @include mixins.flex-between;
+        padding: constants.$spacing-3;
+        background-color: transparent;
+        border: 1px solid transparent;
+        border-radius: constants.$radius-md;
+        cursor: pointer;
+        text-align: left;
+        transition: all constants.$transition-fast;
+        @include mixins.focus-state;
+
+        &:hover {
+            background-color: colors.$background-surface-hover;
+        }
+
+        &--active {
+            background-color: colors.$background-active;
+            border-color: colors.$border-focus;
+
+            &:hover {
+                background-color: colors.$background-active;
+            }
+        }
+    }
+
+    &__footer {
+        padding-top: constants.$spacing-4;
+        border-top: 1px solid colors.$border-default;
+    }
+}

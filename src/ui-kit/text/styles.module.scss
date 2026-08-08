@@ -1,0 +1,28 @@
+@use '../styles/colors.module.scss' as colors;
+@use '../styles/typography.module.scss' as typography;
+
+.Text {
+    margin: 0;
+    padding: 0;
+
+    // Variants
+    &--variant-body-large { @include typography.body-large; }
+    &--variant-body-large-bold { @include typography.body-large-bold; }
+    &--variant-body { @include typography.body; }
+    &--variant-body-bold { @include typography.body-bold; }
+    &--variant-body-compact { @include typography.body-compact; }
+    &--variant-body-compact-bold { @include typography.body-compact-bold; }
+    &--variant-label { @include typography.label; }
+    &--variant-heading-1 { @include typography.heading-1; }
+    &--variant-heading-2 { @include typography.heading-2; }
+    &--variant-heading-3 { @include typography.heading-3; }
+
+    // Colors
+    &--color-primary { color: colors.$content-primary; }
+    &--color-secondary { color: colors.$content-secondary; }
+    &--color-muted { color: colors.$content-muted; }
+    &--color-destructive { color: colors.$content-destructive; }
+    &--color-brand { color: colors.$content-brand; }
+    &--color-warning { color: colors.$content-warning; }
+    &--color-inherit { color: inherit; }
+}
