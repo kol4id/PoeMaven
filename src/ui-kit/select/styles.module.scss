@@ -1,0 +1,55 @@
+@use '../styles/colors.module.scss' as colors;
+@use '../styles/constants.module.scss' as constants;
+@use '../styles/mixins.module.scss' as mixins;
+
+.Select {
+    display: flex;
+    flex-direction: column;
+    gap: constants.$spacing-2;
+
+    &__label {
+        font-size: 0.875rem;
+    }
+
+    &__wrapper {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    &__input {
+        width: 100%;
+        appearance: none;
+        background-color: colors.$background-surface;
+        color: colors.$content-primary;
+        border: 1px solid colors.$border-default;
+        border-radius: constants.$radius-md;
+        padding: constants.$spacing-2 constants.$spacing-8 constants.$spacing-2 constants.$spacing-3;
+        font-size: 0.875rem;
+        font-family: inherit;
+        cursor: pointer;
+        transition: border-color 0.2s, background-color 0.2s;
+
+        &:hover {
+            border-color: colors.$border-hover;
+            background-color: colors.$background-surface-hover;
+        }
+
+        @include mixins.focus-state;
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__arrow {
+        position: absolute;
+        top: 50%;
+        right: constants.$spacing-3;
+        transform: translateY(-50%);
+        pointer-events: none;
+        font-size: 0.75rem;
+        color: colors.$content-muted;
+    }
+}

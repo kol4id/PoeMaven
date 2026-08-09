@@ -16,7 +16,7 @@ export interface IStashItem {
 }
 
 export interface IStashTableProps {
-    items: IStashItem[];
+    items: readonly IStashItem[];
     currencyName?: string;
     isLoading?: boolean;
 }
@@ -56,26 +56,26 @@ const StashTableComponent = ({ items, currencyName = 'Chaos', isLoading }: IStas
             </div>
 
             <div className={cn(`${BLOCK_NAME}__body`)}>
-                {items.map((item) => (
-                    <div key={item.id} className={cn(`${BLOCK_NAME}__row`)}>
+                {items.map((stashElement) => (
+                    <div key={stashElement.id} className={cn(`${BLOCK_NAME}__row`)}>
                         <div className={cn(`${BLOCK_NAME}__cell`, `${BLOCK_NAME}__cell--item`)}>
-                            {item.iconUrl && (
+                            {stashElement.iconUrl && (
                                 <img
-                                    src={item.iconUrl}
-                                    alt={item.name}
+                                    src={stashElement.iconUrl}
+                                    alt={stashElement.name}
                                     className={cn(`${BLOCK_NAME}__icon`)}
                                 />
                             )}
-                            <Text variant="body-bold">{item.name}</Text>
+                            <Text variant="body-bold">{stashElement.name}</Text>
                         </div>
                         <div className={cn(`${BLOCK_NAME}__cell`, `${BLOCK_NAME}__cell--quantity`)}>
-                            <Text variant="body">{item.quantity.toLocaleString()}</Text>
+                            <Text variant="body">{stashElement.quantity.toLocaleString()}</Text>
                         </div>
                         <div className={cn(`${BLOCK_NAME}__cell`, `${BLOCK_NAME}__cell--price`)}>
-                            <Text variant="body">{item.pricePerUnit.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</Text>
+                            <Text variant="body">{stashElement.pricePerUnit.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</Text>
                         </div>
                         <div className={cn(`${BLOCK_NAME}__cell`, `${BLOCK_NAME}__cell--total`)}>
-                            <Text variant="body-bold" color="brand">{item.totalPrice.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</Text>
+                            <Text variant="body-bold" color="brand">{stashElement.totalPrice.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</Text>
                         </div>
                     </div>
                 ))}
